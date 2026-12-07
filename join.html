@@ -1,35 +1,452 @@
-<!-- REQUISITOS Y CRITERIOS DE ADMISIÓN -->
-  <section class="max-w-4xl mx-auto px-6 lg:px-12 pb-14">
-    <div class="bg-white border border-brand-border rounded-2xl p-6 sm:p-8 shadow-sm">
-      <div class="flex items-center gap-2.5 mb-5">
-        <i data-lucide="shield-check" class="w-5 h-5 text-brand-green"></i>
-        <h2 class="text-base sm:text-lg font-medium text-brand-black">
-          Condiciones indispensables de participación
-        </h2>
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puestos Ofertados y Admisiones | Córdoba Racing Team</title>
+  <meta name="description" content="Vacantes abiertas en Córdoba Racing Team (Universidad de Córdoba). Consulta los puestos técnicos y ejecutivos disponibles y presenta tu candidatura.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#111111',
+              dark: '#1c1c1e',
+              muted: '#6e6e73',
+              light: '#f5f5f7',
+              border: '#e5e5ea',
+              green: '#1a8a44',
+              greenHover: '#146c35'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            serif: ['Newsreader', 'serif'],
+            mono: ['Space Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-[#fafafa] text-brand-dark font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- NAVBAR RESPONSIVE ALINEADO -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-[#fafafa]/90 backdrop-blur-md border-b border-brand-border transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center group">
+        <img src="logo-transparente.png" alt="Logo Córdoba Racing Team" class="h-8 sm:h-10 w-auto group-hover:opacity-80 transition-opacity">
+      </a>
+
+      <!-- NAVEGACIÓN ESCRITORIO -->
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest font-medium text-brand-muted">
+        <a href="proyecto.html" class="hover:text-brand-green transition-colors">Proyecto</a>
+        <a href="index.html#monoplaza" class="hover:text-brand-green transition-colors">Monoplaza</a>
+        <a href="galeria.html" class="hover:text-brand-green transition-colors">Galería</a>
+        <a href="join.html" class="text-brand-black font-semibold">Admisiones</a>
+      </nav>
+
+      <!-- BOTÓN MENÚ MÓVIL -->
+      <button id="menu-btn" class="md:hidden text-brand-black focus:outline-none p-2">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- MENÚ DESPLEGABLE MÓVIL -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#fafafa] border-b border-brand-border px-6 py-6 space-y-4 shadow-lg">
+      <a href="proyecto.html" class="block text-sm uppercase tracking-wider font-medium text-brand-muted hover:text-brand-green">Proyecto</a>
+      <a href="index.html#monoplaza" class="block text-sm uppercase tracking-wider font-medium text-brand-muted hover:text-brand-green">Monoplaza</a>
+      <a href="galeria.html" class="block text-sm uppercase tracking-wider font-medium text-brand-muted hover:text-brand-green">Galería</a>
+      <a href="join.html" class="block text-sm uppercase tracking-wider font-medium text-brand-black">Admisiones</a>
+    </div>
+  </header>
+
+  <main class="pt-28 flex-grow">
+
+    <!-- CABECERA Y EXPLICACIÓN DEL SISTEMA -->
+    <section class="max-w-4xl mx-auto px-6 lg:px-12 pt-12 pb-10 text-center">
+      <p class="text-xs uppercase tracking-[0.25em] text-brand-green font-mono mb-4 font-bold">
+        Temporada 2026/2027 · Vacantes Abiertas
+      </p>
+      <h1 class="text-4xl sm:text-5xl font-light tracking-tight text-brand-black leading-[1.1] mb-6">
+        Puestos <span class="font-serif italic font-normal text-brand-green">ofertados</span>
+      </h1>
+      <p class="text-sm sm:text-base text-brand-muted font-light leading-relaxed max-w-2xl mx-auto mb-6">
+        Sustituimos las listas de espera genéricas por un sistema de vacantes reales. Cualquier estudiante puede optar a cualquiera de los puestos ofertados, pero las incorporaciones se rigen estrictamente por las posiciones que el equipo necesita cubrir en esta fase.
+      </p>
+      <div class="inline-block bg-brand-light border border-brand-border rounded-xl px-5 py-3.5 text-left max-w-2xl">
+        <p class="text-xs text-brand-dark leading-relaxed">
+          <span class="font-mono uppercase tracking-wider text-brand-green font-bold mr-1.5">Compromiso con el talento:</span>
+          Hacemos esto para no malgastar el tiempo ni el valor de ningún candidato. Si optas a un puesto, sabrás exactamente qué vas a aportar desde el primer día.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONDICIONES INDISPENSABLES -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="bg-white border border-brand-border rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center gap-2.5 mb-5">
+          <i data-lucide="shield-check" class="w-5 h-5 text-brand-green"></i>
+          <h2 class="text-base sm:text-lg font-medium text-brand-black">
+            Requisitos indispensables de acceso
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
+          <div class="bg-brand-light border border-brand-border rounded-xl p-4 sm:p-5">
+            <span class="block font-mono text-[11px] uppercase tracking-wider text-brand-green font-bold mb-1.5">
+              01 · Vinculación Universitaria
+            </span>
+            <p class="text-brand-dark font-medium mb-1">Estudiante de la Universidad de Córdoba (UCO)</p>
+            <p class="text-brand-muted font-light leading-relaxed">
+              Es condición obligatoria estar matriculado en la UCO durante el curso actual. No se admitirán solicitudes externas a la universidad.
+            </p>
+          </div>
+
+          <div class="bg-brand-light border border-brand-border rounded-xl p-4 sm:p-5">
+            <span class="block font-mono text-[11px] uppercase tracking-wider text-brand-green font-bold mb-1.5">
+              02 · Rigor en la Candidatura
+            </span>
+            <p class="text-brand-dark font-medium mb-1">Integridad de los datos solicitados</p>
+            <p class="text-brand-muted font-light leading-relaxed">
+              Cada candidatura exige una serie de datos obligatorios. La omisión o entrega incompleta de cualquiera de ellos será motivo directo de <strong class="font-medium text-brand-black">desestimación de la candidatura</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APARTADO EJECUTIVO -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-brand-border pb-4 mb-8 gap-2">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-widest text-brand-green font-bold">Bloque 01</span>
+          <h2 class="text-2xl font-light text-brand-black">Apartado Ejecutivo</h2>
+        </div>
+        <p class="text-xs text-brand-muted font-light">Gestión operativa, proveedores, imagen y comunicación del equipo</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
-        <!-- Punto 1: Estudiante UCO -->
-        <div class="bg-brand-light border border-brand-border rounded-xl p-4 sm:p-5">
-          <span class="block font-mono text-[11px] uppercase tracking-wider text-brand-green font-bold mb-1.5">
-            01 · Vinculación Académica
-          </span>
-          <p class="text-brand-dark font-medium mb-1">Estudiante de la Universidad de Córdoba</p>
-          <p class="text-brand-muted font-light leading-relaxed">
-            Es requisito obligatorio estar matriculado en la UCO. No se admitirán candidaturas externas a la universidad.
-          </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- PUESTO EJECUTIVO 1: LOGÍSTICA -->
+        <article class="bg-white border border-brand-border rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:border-brand-green/50 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-brand-green font-bold">
+                Ejecutivo · Operaciones
+              </span>
+              <span class="text-[11px] font-mono text-brand-dark bg-brand-light border border-brand-border px-3 py-1 rounded-full">
+                2 – 3 vacantes
+              </span>
+            </div>
+            <h3 class="text-xl font-medium text-brand-black mb-3">
+              Logística y Compras
+            </h3>
+            <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-5">
+              Gestión integral de la logística de competición y del taller: control e inventario de piezas, elaboración y seguimiento de presupuestos, contacto directo con empresas proveedoras y tramitación de pedidos de material técnico.
+            </p>
+            <div class="bg-brand-light rounded-xl p-4 mb-6">
+              <p class="text-[11px] font-mono uppercase tracking-wider text-brand-dark font-semibold mb-2">Perfil buscado</p>
+              <ul class="text-xs text-brand-muted space-y-1.5 list-disc list-inside">
+                <li>Capacidad de organización, negociación y trato con proveedores.</li>
+                <li>Control de costes, hojas de cálculo y seguimiento de envíos.</li>
+                <li>Disponibilidad para coordinar necesidades con las áreas técnicas de taller.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-brand-border flex items-center justify-between gap-4">
+            <span class="text-[11px] font-mono text-brand-muted">Abierto a cualquier grado UCO</span>
+            <button onclick="abrirModal('Logística y Compras (Apartado Ejecutivo)')" class="inline-flex items-center gap-2 bg-brand-black text-white text-xs font-medium px-4 py-2.5 rounded-xl hover:bg-brand-green transition-colors cursor-pointer">
+              Optar al puesto
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- PUESTO EJECUTIVO 2: MARKETING Y REDES -->
+        <article class="bg-white border border-brand-border rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:border-brand-green/50 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-brand-green font-bold">
+                Ejecutivo · Comunicación
+              </span>
+              <span class="text-[11px] font-mono text-brand-dark bg-brand-light border border-brand-border px-3 py-1 rounded-full">
+                2 – 3 vacantes
+              </span>
+            </div>
+            <h3 class="text-xl font-medium text-brand-black mb-3">
+              Marketing, Diseño y Redes Sociales
+            </h3>
+            <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-5">
+              Dirección visual y comunicación externa del equipo: gestión diaria de redes sociales, creación de piezas gráficas, cobertura fotográfica y audiovisual en taller y eventos, y cuidado de la identidad de marca.
+            </p>
+            <div class="bg-brand-light rounded-xl p-4 mb-6">
+              <p class="text-[11px] font-mono uppercase tracking-wider text-brand-dark font-semibold mb-2">Requisitos valorados</p>
+              <ul class="text-xs text-brand-muted space-y-1.5 list-disc list-inside">
+                <li>Nivel <strong class="text-brand-dark font-medium">intermedio o superior</strong> en diseño gráfico, edición y fotografía.</li>
+                <li>Manejo ágil de estrategia y creación de contenido para redes sociales.</li>
+                <li>Se valorará aportar portfolio o muestras de trabajos previos.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-brand-border flex items-center justify-between gap-4">
+            <span class="text-[11px] font-mono text-brand-muted">Abierto a cualquier grado UCO</span>
+            <button onclick="abrirModal('Marketing, Diseño y Redes Sociales (Apartado Ejecutivo)')" class="inline-flex items-center gap-2 bg-brand-black text-white text-xs font-medium px-4 py-2.5 rounded-xl hover:bg-brand-green transition-colors cursor-pointer">
+              Optar al puesto
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- APARTADO TÉCNICO -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-24 sm:pb-32">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-brand-border pb-4 mb-8 gap-2">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-widest text-brand-green font-bold">Bloque 02</span>
+          <h2 class="text-2xl font-light text-brand-black">Apartado Técnico</h2>
+        </div>
+        <p class="text-xs text-brand-muted font-light">Desarrollo de sistemas, software, telemetría y electrónica del monoplaza</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- PUESTO TÉCNICO 1: INGENIERÍA INFORMÁTICA -->
+        <article class="bg-white border border-brand-border rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:border-brand-green/50 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-brand-green font-bold">
+                Técnico · Software & Datos
+              </span>
+              <span class="text-[11px] font-mono text-brand-dark bg-brand-light border border-brand-border px-3 py-1 rounded-full">
+                3 – 4 vacantes
+              </span>
+            </div>
+            <h3 class="text-xl font-medium text-brand-black mb-3">
+              Desarrollo Software, Cloud, Big Data e IA
+            </h3>
+            <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-5">
+              Arquitectura y despliegue de infraestructura digital del equipo: creación y gestión de servidores en la nube, desarrollo de plataformas web y aplicaciones internas, análisis de datos (Big Data) e integración de modelos de Inteligencia Artificial.
+            </p>
+            <div class="bg-brand-light rounded-xl p-4 mb-6">
+              <p class="text-[11px] font-mono uppercase tracking-wider text-brand-dark font-semibold mb-2">Perfil buscado</p>
+              <ul class="text-xs text-brand-muted space-y-1.5 list-disc list-inside">
+                <li>Estudiantes de <strong class="text-brand-dark font-medium">Ingeniería Informática</strong> o ramas afines.</li>
+                <li>Conocimientos en desarrollo web/apps, administración cloud o análisis de datos.</li>
+                <li>Interés en aplicar IA y procesamiento de datos a entornos de competición.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-brand-border flex items-center justify-between gap-4">
+            <span class="text-[11px] font-mono text-brand-muted">Rama Informática / Afines</span>
+            <button onclick="abrirModal('Desarrollo Software, Cloud, Big Data e IA (Apartado Técnico)')" class="inline-flex items-center gap-2 bg-brand-black text-white text-xs font-medium px-4 py-2.5 rounded-xl hover:bg-brand-green transition-colors cursor-pointer">
+              Optar al puesto
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- PUESTO TÉCNICO 2: INGENIERÍA ELECTRÓNICA -->
+        <article class="bg-white border border-brand-border rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:border-brand-green/50 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-brand-green font-bold">
+                Técnico · Sistemas Electrónicos
+              </span>
+              <span class="text-[11px] font-mono text-brand-dark bg-brand-light border border-brand-border px-3 py-1 rounded-full">
+                Vacantes abiertas
+              </span>
+            </div>
+            <h3 class="text-xl font-medium text-brand-black mb-3">
+              Electrónica, Centralitas, SPD y Cableado
+            </h3>
+            <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-5">
+              Diseño, montaje y puesta a punto de la arquitectura electrónica del monoplaza: trabajo con centralitas (ECU), sistemas SPD, programación embebida, diseño y confección de arneses de cableado e instrumentación.
+            </p>
+            <div class="bg-brand-light rounded-xl p-4 mb-6">
+              <p class="text-[11px] font-mono uppercase tracking-wider text-brand-dark font-semibold mb-2">Perfil buscado</p>
+              <ul class="text-xs text-brand-muted space-y-1.5 list-disc list-inside">
+                <li>Estudiantes de <strong class="text-brand-dark font-medium">Ingeniería Electrónica</strong> o especialidades afines.</li>
+                <li>Conocimientos en programación de sistemas, sensórica, cableado y diagnóstico.</li>
+                <li>Rigor técnico en montaje, pruebas y documentación de sistemas.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-brand-border flex items-center justify-between gap-4">
+            <span class="text-[11px] font-mono text-brand-muted">Rama Electrónica / Afines</span>
+            <button onclick="abrirModal('Electrónica, Centralitas, SPD y Cableado (Apartado Técnico)')" class="inline-flex items-center gap-2 bg-brand-black text-white text-xs font-medium px-4 py-2.5 rounded-xl hover:bg-brand-green transition-colors cursor-pointer">
+              Optar al puesto
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE CANDIDATURA INTEGRADO EN LA WEB -->
+  <div id="modal-candidatura" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white border border-brand-border rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+      
+      <!-- Botón cerrar -->
+      <button onclick="cerrarModal()" class="absolute top-5 right-5 text-brand-muted hover:text-brand-black p-1 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span class="text-[11px] font-mono uppercase tracking-widest text-brand-green font-bold">
+        Formulario de Candidatura Oficial
+      </span>
+      <h3 class="text-2xl font-light text-brand-black mt-1 mb-2">Presentar solicitud</h3>
+      <p class="text-xs text-brand-muted font-light mb-6">
+        Todos los campos marcados con (*) son obligatorios. La falta de información supondrá la desestimación directa de la candidatura.
+      </p>
+
+      <!-- Sustituye el action por tu endpoint gratuito de Formspree o Web3Forms -->
+      <form action="https://formspree.io/f/TU_CODIGO_AQUI" method="POST" class="space-y-4">
+        
+        <!-- Puesto seleccionado automáticamente -->
+        <div>
+          <label class="block text-xs font-mono uppercase tracking-wider text-brand-dark mb-1.5">
+            Puesto al que optas *
+          </label>
+          <input type="text" id="input-puesto" name="puesto_solicitado" readonly required
+            class="w-full bg-brand-light border border-brand-border rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium text-brand-green focus:outline-none">
         </div>
 
-        <!-- Punto 2: Integridad de los datos -->
-        <div class="bg-brand-light border border-brand-border rounded-xl p-4 sm:p-5">
-          <span class="block font-mono text-[11px] uppercase tracking-wider text-brand-green font-bold mb-1.5">
-            02 · Rigor en la Candidatura
-          </span>
-          <p class="text-brand-dark font-medium mb-1">Documentación y datos completos</p>
-          <p class="text-brand-muted font-light leading-relaxed">
-            Se requerirá una serie de datos obligatorios. La falta o entrega incompleta de cualquiera de ellos supondrá la <strong class="font-medium text-brand-black">desestimación automática</strong> de la solicitud.
-          </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-brand-dark mb-1">Nombre y Apellidos *</label>
+            <input type="text" name="nombre" required placeholder="Ej. Ana García Pérez"
+              class="w-full bg-white border border-brand-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-brand-green focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-brand-dark mb-1">Teléfono / WhatsApp *</label>
+            <input type="tel" name="telefono" required placeholder="+34 600 000 000"
+              class="w-full bg-white border border-brand-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-brand-green focus:outline-none">
+          </div>
         </div>
+
+        <div>
+          <label class="block text-xs font-medium text-brand-dark mb-1">Correo institucional UCO (@uco.es) *</label>
+          <input type="email" name="email_uco" required placeholder="usuario@uco.es"
+            class="w-full bg-white border border-brand-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-brand-green focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-brand-dark mb-1">Grado / Máster en la UCO *</label>
+            <input type="text" name="titulacion" required placeholder="Ej. Ing. Informática"
+              class="w-full bg-white border border-brand-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-brand-green focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-brand-dark mb-1">Curso actual *</label>
+            <select name="curso" required
+              class="w-full bg-white border border-brand-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-brand-green focus:outline-none">
+              <option value="">Selecciona curso...</option>
+              <option value="1º Grado">1º de Grado</option>
+              <option value="2º Grado">2º de Grado</option>
+              <option value="3º Grado">3º de Grado</option>
+              <option value="4º Grado">4º de Grado</option>
+              <option value="Máster / Doctorado">Máster / Doctorado</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-brand-dark mb-1">
+            Enlace a CV, Portfolio, GitHub o LinkedIn *
+          </label>
+          <input type="url" name="enlace_portfolio" required placeholder="https://drive.google.com/... o https://github.com/..."
+            class="w-full bg-white border border-brand-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-brand-green focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-brand-dark mb-1">
+            Experiencia previa y motivación para este puesto *
+          </label>
+          <textarea name="motivacion" rows="3" required placeholder="Explica brevemente qué herramientas dominas y por qué encajas en esta vacante..."
+            class="w-full bg-white border border-brand-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-brand-green focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex items-start gap-2.5 pt-1">
+          <input type="checkbox" id="check-uco" name="confirmacion_uco" required class="mt-1 accent-brand-green">
+          <label for="check-uco" class="text-[11px] text-brand-muted leading-relaxed">
+            Declaro estar matriculado/a actualmente en la Universidad de Córdoba y acepto que la falta o falsedad de cualquier dato implicará la desestimación automática de mi solicitud. *
+          </label>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-3">
+          <button type="button" onclick="cerrarModal()" class="px-4 py-2.5 text-xs font-medium text-brand-muted hover:text-brand-black cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="bg-brand-green text-white text-xs sm:text-sm font-medium px-6 py-2.5 rounded-xl hover:bg-brand-greenHover transition-colors cursor-pointer">
+            Enviar candidatura
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-black text-white py-12">
+    <div class="max-w-6xl mx-auto px-6 lg:px-12">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6 mb-8">
+        <img src="logo-footer.png" alt="Logo CRT" class="h-10 w-auto rounded">
+        <div class="flex space-x-6 text-[11px] font-mono text-gray-400">
+          <a href="aviso-legal.html" class="hover:text-brand-green transition-colors">Aviso Legal</a>
+          <a href="politica-privacidad.html" class="hover:text-brand-green transition-colors">Política de Privacidad</a>
+        </div>
+      </div>
+      <div class="text-center border-t border-gray-800 pt-8">
+        <p class="text-[11px] font-mono text-gray-500">© 2026 Córdoba Racing Team. Semper in novum.</p>
       </div>
     </div>
-  </section>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Menú móvil
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => { menu.classList.toggle('hidden'); });
+
+    // Control del Modal de Candidaturas
+    const modal = document.getElementById('modal-candidatura');
+    const inputPuesto = document.getElementById('input-puesto');
+
+    function abrirModal(nombrePuesto) {
+      inputPuesto.value = nombrePuesto;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Cerrar modal al hacer clic fuera de la tarjeta
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) cerrarModal();
+    });
+  </script>
+</body>
+</html>
