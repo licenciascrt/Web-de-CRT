@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Puestos Ofertados y Admisiones | Córdoba Racing Team</title>
   <meta name="description" content="Vacantes abiertas en Córdoba Racing Team (Universidad de Córdoba). Consulta los puestos técnicos y ejecutivos disponibles y presenta tu candidatura.">
+  <link rel="icon" type="image/png" href="favicon.png">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -302,7 +303,7 @@
   <!-- MODAL DE CANDIDATURA INTEGRADO EN LA WEB -->
   <div id="modal-candidatura" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
     <div class="bg-white border border-brand-border rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
-      
+
       <!-- Botón cerrar -->
       <button onclick="cerrarModal()" class="absolute top-5 right-5 text-brand-muted hover:text-brand-black p-1 cursor-pointer">
         <i data-lucide="x" class="w-5 h-5"></i>
@@ -316,9 +317,11 @@
         Todos los campos marcados con (*) son obligatorios. La falta de información supondrá la desestimación directa de la candidatura.
       </p>
 
-      <!-- Sustituye el action por tu endpoint gratuito de Formspree o Web3Forms -->
-      <form action="https://formspree.io/f/TU_CODIGO_AQUI" method="POST" class="space-y-4">
-        
+      <form action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+        <input type="hidden" name="access_key" value="d75d936b-9f96-42fe-97b8-f91a3f5fa3d6">
+        <input type="hidden" id="input-subject" name="subject" value="Nueva candidatura - Córdoba Racing Team">
+        <input type="hidden" name="from_name" value="Web Córdoba Racing Team">
+
         <!-- Puesto seleccionado automáticamente -->
         <div>
           <label class="block text-xs font-mono uppercase tracking-wider text-brand-dark mb-1.5">
@@ -426,12 +429,14 @@
     const menu = document.getElementById('mobile-menu');
     btn.addEventListener('click', () => { menu.classList.toggle('hidden'); });
 
-    // Control del Modal de Candidaturas
+    // Control del Modal de Candidaturas y asunto automático
     const modal = document.getElementById('modal-candidatura');
     const inputPuesto = document.getElementById('input-puesto');
+    const inputSubject = document.getElementById('input-subject');
 
     function abrirModal(nombrePuesto) {
       inputPuesto.value = nombrePuesto;
+      inputSubject.value = 'Candidatura: ' + nombrePuesto;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
