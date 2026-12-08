@@ -3,61 +3,51 @@
 
   if (!MODO_MANTENIMIENTO) return;
 
-  const renderMaintenance = () => {
-    document.open();
-    document.write(`
-      <!DOCTYPE html>
-      <html lang="es">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Mantenimiento | Córdoba Racing Team</title>
-        <script src="https://cdn.tailwindcss.com"><\/script>
-        <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-        <script>
-          tailwind.config = {
-            theme: {
-              extend: {
-                colors: {
-                  brand: {
-                    black: '#111111',
-                    dark: '#1c1c1e',
-                    muted: '#6e6e73',
-                    light: '#f5f5f7',
-                    border: '#e5e5ea',
-                    green: '#1a8a44'
-                  }
-                },
-                fontFamily: {
-                  sans: ['Plus Jakarta Sans', 'sans-serif'],
-                  serif: ['Newsreader', 'serif'],
-                  mono: ['Space Mono', 'monospace']
-                }
-              }
-            }
-          };
-        <\/script>
-      </head>
-      <body class="bg-[#fafafa] text-brand-dark min-h-screen flex items-center justify-center p-6 font-sans antialiased">
-        <div class="max-w-lg w-full bg-white border border-brand-border rounded-2xl p-8 sm:p-10 text-center shadow-sm">
-          <p class="text-xs uppercase tracking-[0.25em] text-brand-green font-mono font-bold mb-3">
-            Córdoba Racing Team
-          </p>
-          <h1 class="text-3xl sm:text-4xl font-light text-brand-black mb-4">
-            Web en <span class="italic font-serif text-brand-green">mantenimiento</span>
-          </h1>
-          <p class="text-sm text-brand-muted font-light leading-relaxed mb-6">
-            Estamos aplicando mejoras y actualizaciones en toda la plataforma. Volveremos a estar operativos muy pronto.
-          </p>
-          <div class="text-xs font-mono text-brand-dark bg-brand-light border border-brand-border rounded-xl py-3 px-4">
-            Estado: Actualización en curso
-          </div>
+  document.title = 'Mantenimiento | Córdoba Racing Team';
+
+  const activarPantallaMantenimiento = () => {
+    if (document.getElementById('crt-maintenance-overlay')) return;
+
+    document.documentElement.style.overflow = 'hidden';
+    if (document.body) {
+      document.body.style.overflow = 'hidden';
+    }
+
+    const overlay = document.createElement('div');
+    overlay.id = 'crt-maintenance-overlay';
+    overlay.className = 'fixed inset-0 z-[9999] bg-[#fafafa] text-[#1c1c1e] flex items-center justify-center p-6 font-sans antialiased';
+    overlay.style.position = 'fixed';
+    overlay.style.inset = '0';
+    overlay.style.zIndex = '99999';
+    overlay.style.backgroundColor = '#fafafa';
+    overlay.style.display = 'flex';
+    overlay.style.alignItems = 'center';
+    overlay.style.justifyContent = 'center';
+    overlay.style.padding = '1.5rem';
+
+    overlay.innerHTML = `
+      <div class="max-w-lg w-full bg-white border border-[#e5e5ea] rounded-2xl p-8 sm:p-10 text-center shadow-sm" style="max-width: 32rem; width: 100%; background: #ffffff; border: 1px solid #e5e5ea; border-radius: 1rem; padding: 2.5rem; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
+        <p class="text-xs uppercase tracking-[0.25em] text-[#1a8a44] font-mono font-bold mb-3" style="font-size: 0.75rem; letter-spacing: 0.2em; color: #1a8a44; font-weight: 700; margin-bottom: 0.75rem; text-transform: uppercase;">
+          Córdoba Racing Team
+        </p>
+        <h1 class="text-3xl sm:text-4xl font-light text-[#111111] mb-4" style="font-size: 2rem; font-weight: 300; color: #111111; margin-bottom: 1rem;">
+          Web en <span class="italic font-serif text-[#1a8a44]" style="font-style: italic; color: #1a8a44;">mantenimiento</span>
+        </h1>
+        <p class="text-sm text-[#6e6e73] font-light leading-relaxed mb-6" style="font-size: 0.95rem; color: #6e6e73; font-weight: 300; line-height: 1.6; margin-bottom: 1.5rem;">
+          Estamos aplicando mejoras y actualizaciones en toda la plataforma. Volveremos a estar operativos muy pronto.
+        </p>
+        <div class="text-xs font-mono text-[#1c1c1e] bg-[#f5f5f7] border border-[#e5e5ea] rounded-xl py-3 px-4" style="font-size: 0.75rem; color: #1c1c1e; background: #f5f5f7; border: 1px solid #e5e5ea; border-radius: 0.75rem; padding: 0.75rem 1rem;">
+          Estado: Actualización en curso
         </div>
-      </body>
-      </html>
-    `);
-    document.close();
+      </div>
+    `;
+
+    (document.body || document.documentElement).appendChild(overlay);
   };
 
-  renderMaintenance();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', activarPantallaMantenimiento);
+  } else {
+    activarPantallaMantenimiento();
+  }
 })();
